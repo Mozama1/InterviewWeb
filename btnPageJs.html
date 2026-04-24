@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+       .menu{
+        display: flex;
+       justify-content: space-around;
+       padding-bottom: 3rem;
+       cursor: pointer;
+       }
+       .page.active{
+        display: block;
+       }
+       .page{
+        display: none;
+       }
+       .nav-btn.active{
+  color: green;
+  font-size: larger;
+ 
+       }
+    </style>
+</head>
+<body>
+    <div class="menu">
+        <div class="nav-btn active" onclick="navigateTo('home')">Home</div>
+        <div class="nav-btn" onclick="navigateTo('setting')">Setting</div>
+        <div class="nav-btn" onclick="navigateTo('about')">About</div>
+    </div>
+
+    <div class="page active" id="home">HOMEEEEEE</div>
+     <div class="page" id="about">ABPUTTTT</div>
+      <div class="page " id="setting">SETTINGGG</div>
+</body>
+<script>
+    function navigateTo(traget){
+        document.querySelectorAll('.page').forEach(classes=>{
+            classes.classList.remove('active');
+        });
+        
+       document.getElementById(traget).classList.add('active');
+   
+       document.querySelectorAll('.nav-btn').forEach(color=>
+       { color.classList.remove('active');}
+       )
+
+       document.querySelector(`.nav-btn[onclick="navigateTo('${traget}')"]`).classList.add('active');
+       document.querySelector(`.nav-btn[onclick="navigateTo('${traget}')"]`).style.transition = "all 0.2s ease-in-out";
+    }
+</script>
+</html>

@@ -1,0 +1,88 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation Always Visible</title>
+    <style>
+        /* Only content pages are hidden/shown */
+        .room {
+            display: none;
+            padding: 20px;
+            border: 2px solid #333;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+        .room.active {
+            display: block;
+        }
+
+        /* Navigation is ALWAYS visible */
+        .nav-btn {
+            padding: 12px 24px;
+            margin: 10px;
+            font-size: 18px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .nav-btn:hover {
+            background: #0056b3;
+        }
+        .nav-btn.active {
+            background: #28a745;  /* Green when you're on that page */
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- This navigation bar is OUTSIDE the .room system → always visible -->
+    <div style="padding: 20px; background: #f0f0f0; text-align: center;">
+        <button class="nav-btn active" onclick="navigateTo('home')">Home</button>
+        <button class="nav-btn" onclick="navigateTo('roommm')">Go to Room</button>
+        <button class="nav-btn" onclick="navigateTo('settings')">Settings</button>
+    </div>
+
+    <!-- Content pages (only these get hidden/shown) -->
+    <div class="room active" id="home">
+        <h1>Welcome Home!</h1>
+        <p>This is the home page.</p>
+    </div>
+
+    <div class="room" id="roommm">
+        <h2>You're in the ROOM!</h2>
+        <p>mmmmmmmmmmm</p>
+        <p>Look — the navigation buttons are still at the top!</p>
+    </div>
+
+    <div class="room" id="settings">
+        <h2>Settings Page</h2>
+        <p>Change your preferences here.</p>
+    </div>
+
+<script>
+    function navigateTo(id) {
+        // Hide all content rooms
+        document.querySelectorAll('.room').forEach(room => {
+            room.classList.remove('active');
+        });
+
+        // Show the selected room
+        document.getElementById(id)?.classList.add('active');
+
+        // Update button highlight (optional but cool)
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        document.querySelector('.nav-btn')?.classList.add('active');
+    }
+
+   
+   
+</script>
+</body>
+</html>
+

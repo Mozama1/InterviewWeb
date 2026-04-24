@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Transcend Finance – Interactive Tabs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    body { font-family: 'Poppins', sans-serif; background: #0a0e1a; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeIn 0.6s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .ticker { animation: scroll 20s linear infinite; }
+    .ticker:hover { animation-play-state: paused; }
+    @keyframes scroll { 0% { transform: translateY(0); } 100% { transform: translateY(-50%); } }
+    .gradient-btn-active { background: linear-gradient(139deg, #670cdb -5%, #07a5cb 105%); }
+  </style>
+</head>
+<body class="text-white min-h-screen">
+
+<section class="pt-16 sm:pt-28 pb-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+
+    <!-- Header -->
+    <div class="mb-10">
+      <div class="flex justify-center items-center gap-4 mb-4">
+        <img src="https://images.unsplash.com/photo-1631096268043-d7d7f7e5d07c?w=120&q=80" alt="Logo" class="w-14 h-14 rounded-xl">
+        <h2 class="text-2xl font-bold text-gray-300">Transcend Platform</h2>
+      </div>
+      <p class="text-gray-400 max-w-3xl mx-auto">
+        An AI-driven, composable platform uniting digital retail, asset finance, and loan servicing with trust and transparency.
+      </p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex flex-wrap justify-center gap-4 mb-12">
+      <button onclick="openTab('retail')"    class="tab-btn gradient-btn-active px-10 py-4 rounded-xl text-lg font-bold transition-all">Retail</button>
+      <button onclick="openTab('finance')"   class="tab-btn px-10 py-4 rounded-xl text-lg font-bold border border-gray-600 hover:bg-white/10 transition-all">Finance</button>
+      <button onclick="openTab('ailabs')"    class="tab-btn px-10 py-4 rounded-xl text-lg font-bold border border-gray-600 hover:bg-white/10 transition-all">AI Labs</button>
+      <button onclick="openTab('marketplace')" class="tab-btn px-10 py-4 rounded-xl text-lg font-bold border border-gray-600 hover:bg-white/10 transition-all">Marketplace</button>
+      <button onclick="openTab('consultancy')" class="tab-btn px-10 py-4 rounded-xl text-lg font-bold border border-gray-600 hover:bg-white/10 transition-all">Consultancy</button>
+    </div>
+
+    <!-- ====== RETAIL TAB ====== -->
+    <div id="retail" class="tab-content active">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-[600px] lg:h-[750px]">
+        <div class="md:col-span-5 rounded-3xl overflow-hidden relative border-2 border-gray-700">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1200&q=80" class="w-full h-full object-cover">
+          <div class="absolute bottom-0 p-8 text-left">
+            <h3 class="text-3xl font-bold mb-3 text-gray-200">Transcend Retail</h3>
+            <p class="text-gray-300 mb-6">End-to-end digital showroom & online buying experience.</p>
+            <a href="#" class="border border-gray-400 px-5 py-3 rounded-lg inline-flex items-center gap-2 hover:bg-white/10">Learn more →</a>
+          </div>
+        </div>
+        <div class="md:col-span-4 rounded-3xl overflow-hidden relative">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-black/50 flex items-center justify-center p-8">
+            <p class="text-xl text-center">AI-powered personalization across every customer touchpoint</p>
+          </div>
+        </div>
+        <div class="md:col-span-3 rounded-3xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1200&q=80" class="w-full h-full object-cover">
+        </div>
+        <div class="md:col-span-7 rounded-3xl overflow-hidden relative bg-black/40">
+          <img src="https://images.unsplash.com/photo-1519389951290-93cff5f74bee?w=1200&q=80" class="absolute inset-0 w-full h-full object-cover opacity-30">
+          <div class="flex h-full items-center justify-center p-10">
+            <div class="overflow-hidden h-64">
+              <div class="ticker flex flex-col gap-6 text-lg font-semibold">
+                <div class="bg-white text-gray-900 px-12 py-5 rounded-2xl shadow-xl">OEMs</div>
+                <div class="bg-white text-gray-900 px-12 py-5 rounded-2xl shadow-xl">Dealer Groups</div>
+                <div class="bg-gradient-to-r from-purple-600 to-blue-600 text-white px-16 py-6 rounded-2xl shadow-2xl text-xl">Independent Dealers</div>
+                <div class="bg-white text-gray-900 px-12 py-5 rounded-2xl shadow-xl">OEMs</div>
+                <div class="bg-white text-gray-900 px-12 py-5 rounded-2xl shadow-xl">Dealer Groups</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="md:col-span-5 rounded-3xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=1200&q=80" class="w-full h-full object-cover">
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== FINANCE TAB ====== -->
+    <div id="finance" class="tab-content">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-[600px] lg:h-[750px]">
+        <div class="md:col-span-5 rounded-3xl overflow-hidden relative border-2 border-cyan-600/50">
+          <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1200&q=80" class="w-full h-full object-cover">
+          <div class="absolute bottom-0 p-8 text-left">
+            <h3 class="text-3xl font-bold mb-3 text-cyan-300">Transcend Finance</h3>
+            <p class="text-gray-200 mb-6">Real-time lending decisions, dynamic pricing, and full lifecycle servicing.</p>
+            <a href="#" class="border border-cyan-400 px-5 py-3 rounded-lg inline-flex items-center gap-2 hover:bg-cyan-900/30">Explore Finance →</a>
+          </div>
+        </div>
+        <div class="md:col-span-4 rounded-3xl overflow-hidden relative bg-gradient-to-br from-cyan-900/50 to-purple-900/50">
+          <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&q=80" class="w-full h-full object-cover opacity-60">
+          <div class="p-10 text-center">
+            <p class="text-xl font-medium text-cyan-200">From application to payoff — one unified, compliant, and intelligent platform</p>
+          </div>
+        </div>
+        <div class="md:col-span-3 rounded-3xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1559526324-cc9c5c0b0f83?w=1200&q=80" class="w-full h-full object-cover">
+        </div>
+        <div class="md:col-span-12 rounded-3xl bg-gradient-to-r from-purple-900 via-blue-900 to-cyan-900 p-10 text-center">
+          <h3 class="text-4xl font-bold mb-6">Captive | Independent | Bank | Credit Union</h3>
+          <p class="text-xl text-gray-300 max-w-4xl mx-auto">One platform. All lender types. Instant decisions. Zero friction.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== OTHER TABS (Quick Examples) ====== -->
+    <div id="ailabs" class="tab-content text-center py-20">
+      <h2 class="text-5xl font-bold mb-6 text-purple-400">Transcend AI Labs</h2>
+      <p class="text-2xl text-gray-300">Building the future of automotive intelligence</p>
+      <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&q=80" class="mx-auto mt-10 rounded-3xl shadow-2xl max-w-4xl">
+    </div>
+
+    <div id="marketplace" class="tab-content text-center py-20">
+      <h2 class="text-5xl font-bold mb-6 text-green-400">Transcend Marketplace</h2>
+      <p class="text-2xl text-gray-300">Connect. Transact. Grow.</p>
+      <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=1200&q=80" class="mx-auto mt-10 rounded-3xl shadow-2xl max-w-4xl">
+    </div>
+
+    <div id="consultancy" class="tab-content text-center py-20">
+      <h2 class="text-5xl font-bold mb-6 text-orange-400">Transcend Consultancy</h2>
+      <p class="text-2xl text-gray-300">Strategy | Transformation | Results</p>
+      <img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=1200&q=80" class="mx-auto mt-10 rounded-3xl shadow-2xl max-w-4xl">
+    </div>
+
+    <!-- Progress Bar (Optional) -->
+    <div class="mt-16 max-w-2xl mx-auto">
+      <div class="h-2 bg-gray-800 rounded-full overflow-hidden">
+        <div id="progress" class="h-full bg-gradient-to-r from-purple-600 to-cyan-500 transition-all duration-700" style="width: 20%;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function openTab(tabName) {
+    // Hide all tabs
+    document.querySelectorAll('.tab-content').forEach(tab => {
+      tab.classList.remove('active');
+    });
+    // Show selected tab
+    document.getElementById(tabName).classList.add('active');
+
+    // Update buttons
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.classList.remove('gradient-btn-active');
+      btn.classList.add('border', 'border-gray-600');
+    });
+    event.target.classList.add('gradient-btn-active');
+    event.target.classList.remove('border', 'border-gray-600');
+
+    // Update progress (optional visual)
+    const progressMap = { retail: 20, finance: 40, ailabs: 60, marketplace: 80, consultancy: 100 };
+    document.getElementById('progress').style.width = progressMap[tabName] + '%';
+  }
+</script>
+
+</body>
+</html>
